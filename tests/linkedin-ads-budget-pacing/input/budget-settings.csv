@@ -1,0 +1,6 @@
+ad_set_id,ad_set_name,budget_level,budget_type,daily_budget,lifetime_budget,schedule_start,schedule_end,bid_strategy,bid_or_cost_cap,suggested_bid_range,audience_type,forecast_audience_size,active_ads,last_edit,monthly_plan,target_curve
+P1,Ops leaders - cold,ad set,daily,150,,2026-06-15,,Maximum delivery,,,cold,120000,4,2026-09-03,4650,even
+P2,Finance leaders - cold,ad set,daily,200,,2026-09-01,,Cost cap,90,120-160,cold,95000,4,2026-10-02,6200,even
+P3,ABM - 40 target accounts,ad set,daily,100,,2026-08-01,,Manual bidding,9,,company list,4000,0,2026-10-01,3100,even
+P4,Retargeting - site visitors 90d,ad set,lifetime,,3000,2026-10-01,2026-10-31,Maximum delivery,,,retargeting,2600,3,2026-09-28,3000,even
+P5,Demo page - IT managers,ad set,daily,120,,2026-07-01,,Maximum delivery,,,cold,210000,5,2026-08-20,3720,even

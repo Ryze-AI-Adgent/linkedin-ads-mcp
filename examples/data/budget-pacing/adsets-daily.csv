@@ -1,0 +1,101 @@
+Start Date (in UTC),Ad Set ID,Ad Set Name,Currency,Total Spent,Impressions,Clicks,Leads
+2026-10-01,P1,Ops leaders - cold,USD,140.00,3520,22,1
+2026-10-01,P2,Finance leaders - cold,USD,95.00,1920,12,1
+2026-10-01,P3,ABM - 40 target accounts,USD,72.00,960,6,0
+2026-10-01,P4,Retargeting - site visitors 90d,USD,118.00,4800,30,1
+2026-10-01,P5,Demo page - IT managers,USD,119.00,2400,15,1
+2026-10-02,P1,Ops leaders - cold,USD,155.00,4000,25,1
+2026-10-02,P2,Finance leaders - cold,USD,88.00,1760,11,0
+2026-10-02,P3,ABM - 40 target accounts,USD,70.00,960,6,0
+2026-10-02,P4,Retargeting - site visitors 90d,USD,122.00,4960,31,1
+2026-10-02,P5,Demo page - IT managers,USD,121.00,2400,15,1
+2026-10-03,P1,Ops leaders - cold,USD,160.00,4000,25,1
+2026-10-03,P2,Finance leaders - cold,USD,92.00,1920,12,1
+2026-10-03,P3,ABM - 40 target accounts,USD,68.00,800,5,1
+2026-10-03,P4,Retargeting - site visitors 90d,USD,130.00,5280,33,1
+2026-10-03,P5,Demo page - IT managers,USD,120.00,2400,15,1
+2026-10-04,P1,Ops leaders - cold,USD,150.00,3840,24,0
+2026-10-04,P2,Finance leaders - cold,USD,90.00,1760,11,0
+2026-10-04,P3,ABM - 40 target accounts,USD,74.00,960,6,0
+2026-10-04,P4,Retargeting - site visitors 90d,USD,125.00,5120,32,1
+2026-10-04,P5,Demo page - IT managers,USD,118.00,2400,15,1
+2026-10-05,P1,Ops leaders - cold,USD,145.00,3680,23,1
+2026-10-05,P2,Finance leaders - cold,USD,85.00,1760,11,1
+2026-10-05,P3,ABM - 40 target accounts,USD,71.00,960,6,0
+2026-10-05,P4,Retargeting - site visitors 90d,USD,128.00,5120,32,1
+2026-10-05,P5,Demo page - IT managers,USD,122.00,2400,15,2
+2026-10-06,P1,Ops leaders - cold,USD,205.00,5280,33,2
+2026-10-06,P2,Finance leaders - cold,USD,93.00,1920,12,0
+2026-10-06,P3,ABM - 40 target accounts,USD,69.00,800,5,0
+2026-10-06,P4,Retargeting - site visitors 90d,USD,131.00,5280,33,1
+2026-10-06,P5,Demo page - IT managers,USD,118.00,2560,16,1
+2026-10-07,P1,Ops leaders - cold,USD,95.00,2400,15,0
+2026-10-07,P2,Finance leaders - cold,USD,87.00,1760,11,1
+2026-10-07,P3,ABM - 40 target accounts,USD,73.00,960,6,0
+2026-10-07,P4,Retargeting - site visitors 90d,USD,127.00,5120,32,1
+2026-10-07,P5,Demo page - IT managers,USD,117.00,2240,14,1
+2026-10-08,P1,Ops leaders - cold,USD,150.00,3840,24,1
+2026-10-08,P2,Finance leaders - cold,USD,91.00,1920,12,1
+2026-10-08,P3,ABM - 40 target accounts,USD,70.00,960,6,1
+2026-10-08,P4,Retargeting - site visitors 90d,USD,129.00,5280,33,1
+2026-10-08,P5,Demo page - IT managers,USD,120.00,2400,15,1
+2026-10-09,P1,Ops leaders - cold,USD,148.00,3680,23,1
+2026-10-09,P2,Finance leaders - cold,USD,89.00,1760,11,0
+2026-10-09,P3,ABM - 40 target accounts,USD,72.00,960,6,0
+2026-10-09,P4,Retargeting - site visitors 90d,USD,133.00,5440,34,1
+2026-10-09,P5,Demo page - IT managers,USD,121.00,2400,15,1
+2026-10-10,P1,Ops leaders - cold,USD,152.00,3840,24,1
+2026-10-10,P2,Finance leaders - cold,USD,94.00,1920,12,1
+2026-10-10,P3,ABM - 40 target accounts,USD,68.00,800,5,0
+2026-10-10,P4,Retargeting - site visitors 90d,USD,126.00,5120,32,1
+2026-10-10,P5,Demo page - IT managers,USD,119.00,2400,15,1
+2026-10-11,P1,Ops leaders - cold,USD,139.00,3520,22,1
+2026-10-11,P2,Finance leaders - cold,USD,86.00,1760,11,0
+2026-10-11,P3,ABM - 40 target accounts,USD,71.00,960,6,0
+2026-10-11,P4,Retargeting - site visitors 90d,USD,124.00,4960,31,1
+2026-10-11,P5,Demo page - IT managers,USD,123.00,2560,16,1
+2026-10-12,P1,Ops leaders - cold,USD,141.00,3520,22,1
+2026-10-12,P2,Finance leaders - cold,USD,90.00,1760,11,1
+2026-10-12,P3,ABM - 40 target accounts,USD,70.00,960,6,0
+2026-10-12,P4,Retargeting - site visitors 90d,USD,130.00,5280,33,1
+2026-10-12,P5,Demo page - IT managers,USD,120.00,2400,15,1
+2026-10-13,P1,Ops leaders - cold,USD,158.00,4000,25,1
+2026-10-13,P2,Finance leaders - cold,USD,92.00,1920,12,0
+2026-10-13,P3,ABM - 40 target accounts,USD,69.00,800,5,1
+2026-10-13,P4,Retargeting - site visitors 90d,USD,132.00,5280,33,1
+2026-10-13,P5,Demo page - IT managers,USD,118.00,2400,15,1
+2026-10-14,P1,Ops leaders - cold,USD,150.00,3840,24,1
+2026-10-14,P2,Finance leaders - cold,USD,88.00,1760,11,1
+2026-10-14,P3,ABM - 40 target accounts,USD,72.00,960,6,0
+2026-10-14,P4,Retargeting - site visitors 90d,USD,128.00,5120,32,1
+2026-10-14,P5,Demo page - IT managers,USD,122.00,2400,15,1
+2026-10-15,P1,Ops leaders - cold,USD,147.00,3680,23,1
+2026-10-15,P2,Finance leaders - cold,USD,91.00,1920,12,0
+2026-10-15,P3,ABM - 40 target accounts,USD,70.00,960,6,0
+2026-10-15,P4,Retargeting - site visitors 90d,USD,135.00,5440,34,1
+2026-10-15,P5,Demo page - IT managers,USD,121.00,2400,15,1
+2026-10-16,P1,Ops leaders - cold,USD,151.00,3840,24,1
+2026-10-16,P2,Finance leaders - cold,USD,93.00,1920,12,1
+2026-10-16,P3,ABM - 40 target accounts,USD,64.00,800,5,0
+2026-10-16,P4,Retargeting - site visitors 90d,USD,140.00,5600,35,1
+2026-10-16,P5,Demo page - IT managers,USD,120.00,2400,15,1
+2026-10-17,P1,Ops leaders - cold,USD,149.00,3680,23,1
+2026-10-17,P2,Finance leaders - cold,USD,87.00,1760,11,1
+2026-10-17,P3,ABM - 40 target accounts,USD,0.00,0,0,0
+2026-10-17,P4,Retargeting - site visitors 90d,USD,138.00,5600,35,1
+2026-10-17,P5,Demo page - IT managers,USD,119.00,2400,15,1
+2026-10-18,P1,Ops leaders - cold,USD,150.00,3840,24,1
+2026-10-18,P2,Finance leaders - cold,USD,89.00,1760,11,0
+2026-10-18,P3,ABM - 40 target accounts,USD,0.00,0,0,0
+2026-10-18,P4,Retargeting - site visitors 90d,USD,142.00,5760,36,1
+2026-10-18,P5,Demo page - IT managers,USD,120.00,2560,16,1
+2026-10-19,P1,Ops leaders - cold,USD,146.00,3680,23,1
+2026-10-19,P2,Finance leaders - cold,USD,90.00,1760,11,1
+2026-10-19,P3,ABM - 40 target accounts,USD,0.00,0,0,0
+2026-10-19,P4,Retargeting - site visitors 90d,USD,139.00,5600,35,1
+2026-10-19,P5,Demo page - IT managers,USD,121.00,2400,15,2
+2026-10-20,P1,Ops leaders - cold,USD,137.00,3360,21,0
+2026-10-20,P2,Finance leaders - cold,USD,92.00,1920,12,1
+2026-10-20,P3,ABM - 40 target accounts,USD,0.00,0,0,0
+2026-10-20,P4,Retargeting - site visitors 90d,USD,141.00,5600,35,1
+2026-10-20,P5,Demo page - IT managers,USD,120.00,2400,15,1

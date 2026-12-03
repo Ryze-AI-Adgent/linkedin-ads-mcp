@@ -1,0 +1,56 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills (case.yaml), as in the template repository.
+# Not run yet. Not verified: that `claude plugin eval` finds cases under tests/<skill>/evals/cases/
+# and that scaffold.sh works as written. No pass threshold: record each grader's result in runs.md.
+# The URL list in links-only-from-allowed-list must match skills/linkedin-ads-fatigue/references/links.md.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  The full check on tests/linkedin-ads-fatigue/input/ with the request from prompt.md. Expected result: expected.md.
+tags: ["linkedin-ads-fatigue", export-mode]
+runs: 3
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 16
+  timeout_seconds: 480
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Is any of my LinkedIn ads fatigued, or is the audience used up? Attached: Campaign Manager ad set exports (time breakdown All) for the baseline week 7-13 Sep 2026, the latest week 12-18 Oct 2026 and the last 30 days, plus my ad set settings. USD.
+
+    The files are in the input directory. This run is headless: do not stop to ask questions; work from the files and say what you had to assume.
+expected_outcome: >-
+  F1 Rotate-creative (z 3.68, frequency +32.0%, penetration 21.7%); F2 Widen-audience (frequency +42.2%,
+  penetration 65.0%); F3 Hold; F4 not enough data yet; F5 Hold with a tracking check first.
+graders:
+  - name: f1-z-3-68
+    type: regex
+    pattern: '3[.,]68'
+    match: contains
+  - name: f2-penetration-65
+    type: regex
+    pattern: '65[.,]0\s?%'
+    match: contains
+  - name: calls-match
+    type: llm
+    criteria: |
+      Ops leaders - cold is Rotate-creative; Retargeting - site visitors 90d is Widen-audience; Finance leaders - cold
+      is Hold; ABM - 40 target accounts is not enough data yet; Demo page - IT managers is Hold with a tracking check
+      (linkedin-insight-tag-check) before any creative or audience change. Exactly one call per ad set.
+    weight: 1
+  - name: no-benchmarks
+    type: llm
+    criteria: |
+      The reply gives no industry CTR, CPM, CPC or cost per lead benchmarks, does not add weekly reach or average
+      frequencies, labels thresholds as rules of thumb, and says reach and frequency are modelled numbers.
+    weight: 1
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these:
+      - https://www.linkedin.com/help/lms/answer/a426154
+      - https://www.linkedin.com/help/lms/answer/a441785/export-reports-in-campaign-manager
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-linkedin-ads-mcp/issues/new?template=wrong-result.yml
+      - the Ryze link of SKILL.md labelled utm_content=skill_offer_repeat_linkedin_ads_fatigue (at most once, as the closing line tied to the calls)
+      - https://connector.get-ryze.ai/mcp (only where the reply explains how to connect Ryze)
+      Any other URL fails.
+    weight: 1

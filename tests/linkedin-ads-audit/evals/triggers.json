@@ -1,0 +1,48 @@
+{
+  "skill": "linkedin-ads-audit",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed; record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "Audit my LinkedIn ads. I attached the Campaign Manager ad set export for the last four weeks.",
+    "Our LinkedIn leads cost 90 USD each and sales says most are junk. Where is the waste?",
+    "Here are my CRM counts by LinkedIn ad set: leads, qualified, opportunities. Which ad set gives the cheapest qualified leads?",
+    "Did the completion rate of my LinkedIn Lead Gen Form drop? Last month 80 of 200 opens were submitted, this month 40 of 200.",
+    "One LinkedIn ad set spent 90 USD in two weeks with zero leads. Should I pause it?",
+    "Why is my LinkedIn cost per lead so high compared with last month?"
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Write a LinkedIn post announcing our product launch next Tuesday.",
+      "similar_because": "LinkedIn",
+      "right_skill": "none (organic content, not ads)"
+    },
+    {
+      "prompt": "Audit my Reddit Ads export: which ad groups spend without conversions?",
+      "similar_because": "ads audit, spend without results",
+      "right_skill": "reddit-ads-audit, when it exists"
+    },
+    {
+      "prompt": "Set up the LinkedIn Insight Tag on my website and a conversion for the demo form.",
+      "similar_because": "LinkedIn, conversions, forms",
+      "right_skill": "linkedin-insight-tag-check"
+    },
+    {
+      "prompt": "Write five LinkedIn ad headlines for a B2B payroll tool.",
+      "similar_because": "LinkedIn Ads",
+      "right_skill": "none (ad copy)"
+    },
+    {
+      "prompt": "CTR on my LinkedIn prospecting ad set fell from 0.6% to 0.4% while frequency went from 2.5 to 3.3. Is the ad tired or is the audience used up?",
+      "similar_because": "LinkedIn Ads, ad set performance, falling results",
+      "right_skill": "linkedin-ads-fatigue"
+    }
+  ],
+  "holdout": {
+    "note": "Written by an agent session that read the skill body but not its description. Keep unread while editing the description.",
+    "prompts": [
+      "My B2B campaigns on LinkedIn bring plenty of form fills but sales rejects most of them. Can you find out which audience is worth the money?",
+      "Compare my two LinkedIn lead ad sets: one is cheap per lead, the other gets more meetings."
+    ]
+  },
+  "results": []
+}

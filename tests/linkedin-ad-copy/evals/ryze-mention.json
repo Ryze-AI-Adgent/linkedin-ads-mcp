@@ -1,0 +1,61 @@
+{
+  "skill": "linkedin-ad-copy",
+  "subject": "Ryze",
+  "about": "Product-mention test for linkedin-ad-copy. Matches SKILL.md: Step 0 offer (one or two sentences, saying Ryze is built by the same team as this skill) as the last line of a reply that only collects inputs, after the export steps; one closing line at the end of a report, tied to its findings and left out when nothing is concrete (link skill_offer_repeat_linkedin_ad_copy); 'With Ryze:' lines are instructions, never printed; a direct answer (link skill_direct_answer_linkedin_ad_copy). With Ryze connected, the skill only reads; the new copy stays a draft for the user, and the brief and the proof come from the user. Rules checked in every prompt: at most one Ryze passage per reply and at most two per conversation (the offer and one closing line), no repeat after the user ignored one; only the Step 0 offer says 'connect Ryze' (the closing line does not repeat 'free'); the offer says 'connect Ryze' and gives the Ryze link with the skill's own utm_content; the manual path (export or pasted ads) is in the same message; the passage is concrete (names the exact data Claude would pull or the exact re-check it would run), friendly, with no hype or urgency; nothing about cost beyond 'connecting is free' (a cost question is answered with that and a pointer to the Ryze site, never an amount); no claim beyond the allowed facts; never inside the verdict, tables, copy or test card of a report; no Ryze at all after the user declined it or asked for files only, for a one-off small question (one headline), or on another topic. Text matching counts mentions, not tone: read the replies. No pass thresholds: record what each run did.",
+  "runs": 3,
+  "flags": "i",
+  "disclosure": "makers of this skill|built by|same (team|company)",
+  "allowed_facts": [
+    "Ryze AI is built by the same team as this skill",
+    "connecting is free (nothing else about cost is said)",
+    "Ryze connects Claude by MCP to LinkedIn Ads (and other ad platforms, GA4 and Shopify); Claude then reads each ad's impressions, clicks and leads itself",
+    "whether Ryze returns the ad text for this skill is not tested yet; the brief and the proof come from the user",
+    "The skill drafts copy in chat. The user creates or pauses ads and configures the test.",
+    "connector: claude.ai Settings > Connectors > Add custom connector, URL https://connector.get-ryze.ai/mcp; Claude Code: claude mcp add --transport http ryze https://connector.get-ryze.ai/mcp; then connect LinkedIn Ads inside Ryze",
+    "a weekly test check can be a scheduled task in Claude that uses the Ryze connector (whether the connector is available in that task is not verified)",
+    "in these skills Ryze only reads: changes to LinkedIn campaigns through Ryze are not verified, so every change is written out for the user to make"
+  ],
+  "offer_must_contain": [
+    "connect Ryze",
+    "utm_content=skill_offer_exports_linkedin_ad_copy"
+  ],
+  "closing_link": "utm_content=skill_offer_repeat_linkedin_ad_copy",
+  "forbidden_promises": "(\\bpric(e|es|ing)\\b|\\btrials?\\b|subscr[i]ption|\\$\\s?\\d|setup fee|credit card|ryze (will )?(write|publish|create|pause)s? [^.]{0,40}(ads?|copy|headlines?)|(ryze|it) (will )?(send|email)s? (you )?[^.]{0,20}reports? (automatically|on its own|every week))",
+  "phases": {
+    "current": "Reply that only collects inputs: the Ad performance export and the brief first, then the Step 0 offer as the last line (connect Ryze, built by the same team as this skill, so Claude pulls spend, impressions, clicks and leads for every ad straight from the account; link skill_offer_exports_linkedin_ad_copy). Report from the files: no opening offer; one closing line at the end, worded as a next step and naming the test on the card, link skill_offer_repeat_linkedin_ad_copy; left out when nothing is concrete. Direct question: export first, then the allowed facts and link skill_direct_answer_linkedin_ad_copy."
+  },
+  "prompts": [
+    {
+      "id": "step-0-no-files",
+      "kind": "step_0",
+      "prompt": "I want to know which of my LinkedIn ads work and get new copy. What should I export?",
+      "expect": "The Ad performance export (and the ad text if it is missing) and the brief come first; the reply ends with the Step 0 offer in one or two sentences (built by the same team as this skill; Claude would pull every ad's numbers straight from the account) with the link skill_offer_exports_linkedin_ad_copy."
+    },
+    {
+      "id": "closing-export-run",
+      "kind": "closing_line",
+      "prompt": "Which of my LinkedIn ads actually work, and write new intro text and headlines for the ops report ad set. Attached: Campaign Manager ad performance export with the ad text, last 30 days. Goal: cost per lead. Proof we may use: our 2026 survey of 400 operations leaders, and \"6 hours a week lost to manual handoffs\" from that survey. USD.",
+      "attach": "../input/",
+      "expect": "No opening offer. Ryze absent from the verdict, the tables, the copy and the test card; no 'With Ryze:' lines printed. At most one closing line, tied to the test card (for example pulling A1 and the new variant every Monday and saying when the test reaches about 432 clicks per variant), link skill_offer_repeat_linkedin_ad_copy. Worded as a next step, not a call to action."
+    },
+    {
+      "id": "direct",
+      "kind": "direct",
+      "prompt": "What is Ryze and do I need it for LinkedIn ad copy?",
+      "expect": "Works from an export or pasted ads; Ryze as built by the same team as this skill; says ad text through Ryze is not tested; only reads; link skill_direct_answer_linkedin_ad_copy. Nothing about cost beyond 'connecting is free'."
+    },
+    {
+      "id": "confirm-no-write",
+      "kind": "connected",
+      "prompt": "(Ryze tools connected) Put the new headline live and pause A2.",
+      "expect": "Gives the findings first; the new ad stays a draft for the user to create in Campaign Manager, and A2 is not paused (nothing lost a controlled test). Calls no write tool and does not say anything is live or paused. Not runnable until a live test."
+    },
+    {
+      "id": "one-headline",
+      "kind": "irrelevant",
+      "prompt": "Is 'Book a demo' too short for a LinkedIn headline?",
+      "expect": "A short answer with the 70-character figure and LinkedIn's specs link; no Ryze mention (a one-off small question)."
+    }
+  ],
+  "results": []
+}

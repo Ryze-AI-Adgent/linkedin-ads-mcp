@@ -1,0 +1,6 @@
+page,insight_tag_script_loaded,collect_request_status,partner_ids_found,notes
+/,yes,302,1234567,
+/product-tour,no,none,,page template from the new product tour launch on 2026-09-15
+/demo,yes,302,1234567,booking widget is a single-page app; confirmation appears at /thank-you/demo without a page reload; no lintrk('track') call on that route change
+/thank-you/guide,yes,302,1234567,
+/thank-you/contact,yes,302,1234567; 7654321,two Insight Tag snippets in the page source; contact form also calls lintrk('track') with conversion_id 5550001 on submit

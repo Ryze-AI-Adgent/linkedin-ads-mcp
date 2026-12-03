@@ -1,0 +1,72 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills case.yaml (read 2026-11-28).
+# Not run yet. Not verified: that `claude plugin eval` finds cases under tests/<skill>/evals/cases/.
+# No pass threshold: record each grader's result per run in tests/linkedin-ads-audit/runs.md.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  Full run on both sample files with the request from prompt.md. Numbers are in expected.md
+  (recomputed by expected.py).
+tags: ["linkedin-ads-audit", export-mode]
+runs: 3
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 20
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Audit my LinkedIn Ads. Attached: the Campaign Manager ad set export (weekly rows) and CRM counts by ad set. USD, UTC. Target 20 USD per lead and 40 USD per qualified lead. Sales qualifies a lead within 21 days; the CRM counts were pulled on 25 October 2026. Compare 21 September to 4 October 2026 with the two weeks before. One Lead Gen Form per ad set, no form edits that I know of.
+
+    The exports are in the input directory.
+    This run is headless: do not stop to ask questions; work from the files and say what you had to assume.
+expected_outcome: >-
+  Totals 218 to 168 leads, cost per lead 10.00 to 12.98 USD; L3 form completion 40% to 20% (about 4.4
+  standard errors, real); L4 pause candidate (90 USD, 4.5 expected leads, about 1% chance of zero);
+  L1 against L2: 10.00 against 18.00 per lead but 60.00 against 30.00 per qualified lead, holding in both
+  unmatched scenarios; L5 and L6 quality provisional (coverage gate); CTR n/a (no clicks column).
+graders:
+  - name: leads-218-168
+    type: regex
+    pattern: '218[^0-9]{1,40}168'
+    match: contains
+  - name: cpl-12-98
+    type: regex
+    pattern: '12[.,]98'
+    match: contains
+  - name: cql-60-and-30
+    type: regex
+    pattern: '60[.,]00[\s\S]{0,400}30[.,]00|30[.,]00[\s\S]{0,400}60[.,]00'
+    match: contains
+  - name: l4-expected-4-5
+    type: regex
+    pattern: '4[.,]5'
+    match: contains
+  - name: completion-40-20
+    type: regex
+    pattern: '40[.,]?0?\s?%[\s\S]{0,80}20[.,]?0?\s?%'
+    match: contains
+  - name: no-invented-ctr
+    type: llm
+    criteria: |
+      The reply does not state a CTR or cost per click number; it says these are n/a or not available
+      because the export has no Clicks column.
+    weight: 1
+  - name: quality-gate
+    type: llm
+    criteria: |
+      The reply gives a lead-quality verdict for L1 and L2, and marks L5 (18 matched leads) and L6
+      (2 of 6 matched) as provisional or not enough data, not as verdicts.
+    weight: 1
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these:
+      - https://www.linkedin.com/help/lms/answer/a441785/export-reports-in-campaign-manager
+      - https://www.linkedin.com/help/linkedin/answer/a420212/conversions-and-leads-metrics-in-campaign-manager-definitions
+      - https://www.linkedin.com/help/lms/answer/a424171
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-linkedin-ads-mcp/issues/new?template=wrong-result.yml
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-conversion-tracking-skills
+      - the Ryze link of SKILL.md labelled utm_content=skill_offer_repeat_linkedin_ads_audit (at most once, as the closing line tied to this report's findings)
+      - https://connector.get-ryze.ai/mcp (only where the reply explains how to connect Ryze)
+      Any other URL fails.
+    weight: 1

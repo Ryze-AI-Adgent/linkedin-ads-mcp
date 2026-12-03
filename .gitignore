@@ -1,0 +1,8 @@
+# Keep secrets and local files out of the repository
+.env
+.env.*
+*.pem
+*.key
+*credentials*.json
+.DS_Store
+__pycache__/

@@ -1,0 +1,27 @@
+{
+  "title": "Triage LinkedIn conversion reports",
+  "mode": "Local CSV / synthetic ad sets, conversion rules and target costs",
+  "command": "python -B skills/linkedin-insight-tag-check/scripts/main_conversion_check.py examples/data/insight-tag/conversions-by-ad-set.csv examples/data/insight-tag/targets-and-site-counts.csv examples/data/insight-tag/conversion-rules.csv",
+  "result": [
+    [
+      "amber",
+      "W1: 12.00 expected at target / 0 reported"
+    ],
+    [
+      "amber",
+      "W2: 30.00 expected at target / no report row"
+    ],
+    [
+      "amber",
+      "W3: 4.00 expected at target / 0 reported"
+    ],
+    [
+      "text",
+      "W2 conversion rule is unattached"
+    ]
+  ],
+  "exit_code": 0,
+  "footer": "Selected fields from the actual output of the synthetic fixture.",
+  "alt": "The LinkedIn check distinguishes two explicit zeroes from an absent report row with an unattached rule.",
+  "capture_source_commit": "fbbe34d63ca3858eb80687f70e966233ca12789c"
+}

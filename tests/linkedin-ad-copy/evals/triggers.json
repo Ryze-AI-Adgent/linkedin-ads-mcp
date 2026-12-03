@@ -1,0 +1,53 @@
+{
+  "skill": "linkedin-ad-copy",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed; record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "Which of my LinkedIn ads actually work? Ad performance export with the ad text attached.",
+    "Write five new LinkedIn ad headlines for our ops report, based on what already works.",
+    "Our LinkedIn intro text gets cut off. Rewrite it and tell me the character counts.",
+    "Is ad A1 really better than A2 on LinkedIn, or is it noise?",
+    "Refresh the copy of my LinkedIn Sponsored Content ads for IT managers."
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Write a LinkedIn post about our new hire for my company page.",
+      "similar_because": "LinkedIn, writing",
+      "right_skill": "none (organic post)"
+    },
+    {
+      "prompt": "Is my LinkedIn ad fatigued? CTR fell week by week and frequency rose.",
+      "similar_because": "LinkedIn ads, CTR",
+      "right_skill": "linkedin-ads-fatigue"
+    },
+    {
+      "prompt": "Which of my Reddit ads work? Write new headlines.",
+      "similar_because": "ad copy",
+      "right_skill": "reddit-ad-copy in ryze-ai-agent-reddit-ads-mcp"
+    },
+    {
+      "prompt": "Audit my LinkedIn Ads: spend without leads and cost per qualified lead.",
+      "similar_because": "LinkedIn ads, ad-level data",
+      "right_skill": "linkedin-ads-audit"
+    }
+  ],
+  "holdout": {
+    "written_by": "the skill builder, without reusing the description's phrases; not yet replaced by a set from a separate session that did not read the description",
+    "description_read": true,
+    "prompts": [
+      {
+        "prompt": "need fresh text for our linkedin demo ads, the current headline is just 'Book a demo'",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Two LinkedIn ads in one ad set: 0.80% CTR and 0.50% CTR. Which should we keep?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "How do I write a good LinkedIn profile headline for job hunting?",
+        "expected": "no_trigger"
+      }
+    ]
+  },
+  "results": []
+}

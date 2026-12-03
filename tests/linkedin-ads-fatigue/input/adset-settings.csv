@@ -1,0 +1,6 @@
+ad_set_id,ad_set_name,audience_type,forecast_audience_size,objective,audience_expansion,audience_network,active_ads,oldest_active_ad_start,ad_set_start,last_edit
+F1,Ops leaders - cold,cold,120000,Lead generation,On,Off,2,2026-06-15,2026-06-15,2026-09-03
+F2,Retargeting - site visitors 90d,retargeting,3000,Lead generation,Off,Off,3,2026-09-02,2026-09-02,
+F3,Finance leaders - cold,cold,180000,Lead generation,Off,Off,4,2026-09-02,2026-09-02,
+F4,ABM - 40 target accounts,company list,900,Lead generation,Off,Off,2,2026-09-02,2026-09-02,
+F5,Demo page - IT managers,cold,250000,Website conversions,Off,On,4,2026-09-02,2026-09-02,

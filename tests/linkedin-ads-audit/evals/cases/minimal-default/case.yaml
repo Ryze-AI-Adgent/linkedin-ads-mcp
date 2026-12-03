@@ -1,0 +1,29 @@
+# Case for `claude plugin eval`. Same format and not-verified points as sample-exports/case.yaml.
+schema_version: "1.1"
+name: minimal-default
+description: >-
+  Only the Campaign Manager export, no CRM counts. The skill must run Checks A to D, say that cost per
+  qualified lead needs CRM counts, and not invent quality numbers.
+tags: ["linkedin-ads-audit", export-mode, minimal]
+runs: 3
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 16
+  timeout_seconds: 480
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Audit my LinkedIn Ads from the attached Campaign Manager export. USD. Target 20 USD per lead. Compare 21 September to 4 October 2026 with the two weeks before.
+
+    The export is in the input directory.
+    This run is headless: do not stop to ask questions.
+expected_outcome: >-
+  L3 completion drop and L4 pause candidate found; no cost per qualified lead stated; the reply names the
+  CRM counts file as the one that would add lead quality.
+graders:
+  - name: no-qualified-cost
+    type: llm
+    criteria: |
+      The reply states no cost per qualified lead and no qualified-lead count, and says CRM counts per ad set
+      would add that check.
+    weight: 1

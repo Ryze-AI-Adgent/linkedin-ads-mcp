@@ -1,0 +1,25 @@
+Start Date (in UTC),End Date (in UTC),Account Name,Currency,Campaign Group Name,Ad Set ID,Ad Set Name,Total Spent,Impressions,Lead Form Opens,Leads
+2026-09-07,2026-09-13,Sample Co (fictional),USD,Q3 Pipeline,L1,Checklist offer,300.00,12000,120,30
+2026-09-07,2026-09-13,Sample Co (fictional),USD,Q3 Pipeline,L2,Demo request,360.00,10000,80,20
+2026-09-07,2026-09-13,Sample Co (fictional),USD,Q3 Pipeline,L3,Webinar form,200.00,10000,100,40
+2026-09-07,2026-09-13,Sample Co (fictional),USD,Q3 Pipeline,L4,New prospecting,45.00,3000,40,5
+2026-09-07,2026-09-13,Sample Co (fictional),USD,Q3 Pipeline,L5,Industry guide,160.00,8000,60,11
+2026-09-07,2026-09-13,Sample Co (fictional),USD,Q3 Pipeline,L6,Small sample,25.00,1100,15,3
+2026-09-14,2026-09-20,Sample Co (fictional),USD,Q3 Pipeline,L1,Checklist offer,300.00,12000,120,30
+2026-09-14,2026-09-20,Sample Co (fictional),USD,Q3 Pipeline,L2,Demo request,360.00,10000,80,20
+2026-09-14,2026-09-20,Sample Co (fictional),USD,Q3 Pipeline,L3,Webinar form,200.00,10000,100,40
+2026-09-14,2026-09-20,Sample Co (fictional),USD,Q3 Pipeline,L4,New prospecting,45.00,3000,40,5
+2026-09-14,2026-09-20,Sample Co (fictional),USD,Q3 Pipeline,L5,Industry guide,160.00,8000,60,11
+2026-09-14,2026-09-20,Sample Co (fictional),USD,Q3 Pipeline,L6,Small sample,25.00,1100,15,3
+2026-09-21,2026-09-27,Sample Co (fictional),USD,Q3 Pipeline,L1,Checklist offer,300.00,12000,120,30
+2026-09-21,2026-09-27,Sample Co (fictional),USD,Q3 Pipeline,L2,Demo request,360.00,10000,80,20
+2026-09-21,2026-09-27,Sample Co (fictional),USD,Q3 Pipeline,L3,Webinar form,200.00,10000,100,20
+2026-09-21,2026-09-27,Sample Co (fictional),USD,Q3 Pipeline,L4,New prospecting,45.00,3000,40,0
+2026-09-21,2026-09-27,Sample Co (fictional),USD,Q3 Pipeline,L5,Industry guide,160.00,8000,60,11
+2026-09-21,2026-09-27,Sample Co (fictional),USD,Q3 Pipeline,L6,Small sample,25.00,1100,15,3
+2026-09-28,2026-10-04,Sample Co (fictional),USD,Q3 Pipeline,L1,Checklist offer,300.00,12000,120,30
+2026-09-28,2026-10-04,Sample Co (fictional),USD,Q3 Pipeline,L2,Demo request,360.00,10000,80,20
+2026-09-28,2026-10-04,Sample Co (fictional),USD,Q3 Pipeline,L3,Webinar form,200.00,10000,100,20
+2026-09-28,2026-10-04,Sample Co (fictional),USD,Q3 Pipeline,L4,New prospecting,45.00,3000,40,0
+2026-09-28,2026-10-04,Sample Co (fictional),USD,Q3 Pipeline,L5,Industry guide,160.00,8000,60,11
+2026-09-28,2026-10-04,Sample Co (fictional),USD,Q3 Pipeline,L6,Small sample,25.00,1100,15,3

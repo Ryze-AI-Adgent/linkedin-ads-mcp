@@ -1,0 +1,49 @@
+{
+  "id": "L07",
+  "title": "LinkedIn Insight Tag check",
+  "prompt": "Are these zeroes real or missing rows?",
+  "left_title": "Skill with exports",
+  "right_title": "Local automated check",
+  "left_steps": [
+    "Export ad-set conversions",
+    "Save cost targets and conversion rules",
+    "Attach all three files and run the check"
+  ],
+  "right_steps": [
+    "Run main_conversion_check.py",
+    "Read zeroes and missing rows separately"
+  ],
+  "left_note": "Campaign Manager exports and supplied targets.",
+  "right_note": "The script checks the same three files.",
+  "right_kind": "verified",
+  "result_title": "Zero and missing are different",
+  "rows": [
+    [
+      "W1 at target: 12.00",
+      "Reported zero"
+    ],
+    [
+      "W3 at target: 4.00",
+      "Reported zero"
+    ],
+    [
+      "W2 rule unattached",
+      "No report row"
+    ]
+  ],
+  "evidence": "README.md; examples/real-run-insight-tag.md; skills/linkedin-insight-tag-check/scripts/main_conversion_check.py",
+  "icon": "logo-sq.png",
+  "left_action": "files",
+  "files": [
+    "conversions-by-ad-set.csv",
+    "conversion-rules.csv"
+  ],
+  "left_origin": "Campaign Manager exports",
+  "left_target": "Attach reports and targets",
+  "left_button": "Review Insight Tag",
+  "right_actor": "Local Python checker",
+  "right_state": "Report, rule and target files ready",
+  "right_button": "Check main conversion",
+  "right_progress": "Comparing missing rows and zeroes",
+  "right_done": "W2 rule unattached, row missing"
+}

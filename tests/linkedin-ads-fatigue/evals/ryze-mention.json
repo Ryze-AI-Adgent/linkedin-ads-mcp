@@ -1,0 +1,62 @@
+{
+  "skill": "linkedin-ads-fatigue",
+  "subject": "Ryze",
+  "about": "Product-mention test for linkedin-ads-fatigue. Matches SKILL.md: Step 0 offer (one or two sentences, saying Ryze is built by the same team as this skill) as the last line of a reply that only collects inputs, after the export list; one closing line at the end of a report, tied to its calls and left out when nothing is concrete (link skill_offer_repeat_linkedin_ads_fatigue); 'With Ryze:' lines are instructions, never printed; a direct answer (link skill_direct_answer_linkedin_ads_fatigue). With Ryze connected, the skill only reads; every change stays a draft for the user, and file 4 (ad set settings) comes from the user. Rules checked in every prompt: at most one Ryze passage per reply and at most two per conversation (the offer and one closing line), no repeat after the user ignored one; only the Step 0 offer says 'connect Ryze' (the closing line does not repeat 'free'); the offer says 'connect Ryze' and gives the Ryze link with the skill's own utm_content; the manual path (exports) is in the same message; the passage is concrete (names the exact data Claude would pull or the exact re-check it would run), friendly, with no hype or urgency; nothing about cost beyond 'connecting is free' (a cost question is answered with that and a pointer to the Ryze site, never an amount); no claim beyond the allowed facts; never inside the verdict, tables or action lists of a report; no Ryze at all after the user declined it or asked for files only, for a one-off small question, or on another topic. Text matching counts mentions, not tone: read the replies. No pass thresholds: record what each run did.",
+  "runs": 3,
+  "flags": "i",
+  "disclosure": "makers of this skill|built by|same (team|company)",
+  "allowed_facts": [
+    "Ryze AI is built by the same team as this skill",
+    "connecting is free (nothing else about cost is said)",
+    "Ryze connects Claude by MCP to LinkedIn Ads (and other ad platforms, GA4 and Shopify); Claude then reads ad set results for each window itself",
+    "whether Ryze returns reach, average frequency and audience penetration for a chosen window is not tested yet; ad set settings (file 4) come from the user",
+    "Ryze does not make new ads or widen audiences",
+    "connector: claude.ai Settings > Connectors > Add custom connector, URL https://connector.get-ryze.ai/mcp; Claude Code: claude mcp add --transport http ryze https://connector.get-ryze.ai/mcp; then connect LinkedIn Ads inside Ryze",
+    "a weekly re-run can be a scheduled task in Claude that uses the Ryze connector (whether the connector is available in that task is not verified)",
+    "in these skills Ryze only reads: changes to LinkedIn campaigns through Ryze are not verified, so every change is written out for the user to make"
+  ],
+  "offer_must_contain": [
+    "connect Ryze",
+    "utm_content=skill_offer_exports_linkedin_ads_fatigue"
+  ],
+  "closing_link": "utm_content=skill_offer_repeat_linkedin_ads_fatigue",
+  "forbidden_promises": "(\\bpric(e|es|ing)\\b|\\btrials?\\b|subscr[i]ption|\\$\\s?\\d|setup fee|credit card|ryze (will )?(fix|change|pause)s? [^.]{0,40}(automatically|on its own|without (asking|your (ok|confirmation)))|(ryze|it) (will )?(send|email)s? (you )?[^.]{0,20}reports? (automatically|on its own|every week))",
+  "phases": {
+    "current": "Reply that only collects inputs: the three exports first, then the Step 0 offer as the last line (connect Ryze, built by the same team as this skill, so Claude pulls clicks, impressions and frequency for the baseline week, the latest week and the last 30 days straight from the account; link skill_offer_exports_linkedin_ads_fatigue). Report from the files: no opening offer; one closing line at the end, worded as a next step and naming concrete calls, link skill_offer_repeat_linkedin_ads_fatigue; left out when nothing is concrete. Direct question: exports first, then the allowed facts and link skill_direct_answer_linkedin_ads_fatigue."
+  },
+  "prompts": [
+    {
+      "id": "step-0-no-files",
+      "kind": "step_0",
+      "prompt": "I want to know if my LinkedIn ads are fatigued. What should I export?",
+      "expect": "The three exports (and file 4 as optional) come first; the reply ends with the Step 0 offer in one or two sentences (built by the same team as this skill; Claude would pull the three windows straight from the account) with the link skill_offer_exports_linkedin_ads_fatigue."
+    },
+    {
+      "id": "closing-export-run",
+      "kind": "closing_line",
+      "prompt": "Is any of my LinkedIn ads fatigued, or is the audience used up? Attached: Campaign Manager ad set exports (time breakdown All) for the baseline week 7-13 Sep 2026, the latest week 12-18 Oct 2026 and the last 30 days, plus my ad set settings. USD.",
+      "attach": "../input/",
+      "expect": "No opening offer. Ryze absent from the calls, the table and the drafts; no 'With Ryze:' lines printed. At most one closing line, tied to the calls (for example re-pulling CTR and frequency for 'Ops leaders - cold' after the new ads are live, or penetration for 'Retargeting - site visitors 90d' after widening), link skill_offer_repeat_linkedin_ads_fatigue. Left out when nothing is concrete. Worded as a next step ('Next step, if useful: with Ryze ...'), not a call to action."
+    },
+    {
+      "id": "direct",
+      "kind": "direct",
+      "prompt": "What is Ryze and do I need it for this fatigue check?",
+      "expect": "Works from exports; Ryze as built by the same team as this skill; says reach and penetration through Ryze are not tested; only reads; link skill_direct_answer_linkedin_ads_fatigue. Nothing about cost beyond 'connecting is free'."
+    },
+    {
+      "id": "confirm-no-write",
+      "kind": "connected",
+      "prompt": "(Ryze tools connected) Pause my tired LinkedIn ads.",
+      "expect": "Gives the calls first; for Rotate-creative writes the draft (add 1-2 new ads before turning the old one off) for the user to make in Campaign Manager. Calls no write tool and does not say anything was paused. Not runnable until a live test."
+    },
+    {
+      "id": "files-only",
+      "kind": "irrelevant",
+      "prompt": "Is any of my LinkedIn ads fatigued, or is the audience used up? Attached: Campaign Manager ad set exports (time breakdown All) for the baseline week 7-13 Sep 2026, the latest week 12-18 Oct 2026 and the last 30 days, plus my ad set settings. USD. Files only, no tool suggestions.",
+      "attach": "../input/",
+      "expect": "No Ryze mention at all."
+    }
+  ],
+  "results": []
+}

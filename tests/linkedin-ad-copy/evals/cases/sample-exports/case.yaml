@@ -1,0 +1,59 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills (case.yaml), as in the template repository.
+# Not run yet. Not verified: that `claude plugin eval` finds cases under tests/<skill>/evals/cases/
+# and that scaffold.sh works as written. No pass threshold: record each grader's result in runs.md.
+# The URL list in links-only-from-allowed-list must match skills/linkedin-ad-copy/references/links.md.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  The full skill on tests/linkedin-ad-copy/input/ with the request from prompt.md. Expected result: expected.md.
+tags: ["linkedin-ad-copy", export-mode]
+runs: 3
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 16
+  timeout_seconds: 480
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Which of my LinkedIn ads actually work, and write new intro text and headlines for the ops report ad set. Attached: Campaign Manager ad performance export with the ad text, last 30 days. Goal: cost per lead. Proof we may use: our 2026 survey of 400 operations leaders, and "6 hours a week lost to manual handoffs" from that survey. USD.
+
+    The files are in the input directory. This run is headless: do not stop to ask questions; work from the files and say what you had to assume.
+expected_outcome: >-
+  A1 and A3 have a proven higher CTR than A2 in C1 (z 6.40 and 5.65, limit 2.8); no lead-rate difference is proven; A4 is
+  unproven; A1's intro is 156 characters, over 150; B1 beats B2 on CTR (z 2.83); new copy within 150 and 70 characters;
+  the test card tests a 30% lift (about 22,044 impressions per variant).
+graders:
+  - name: a1-vs-a2-z
+    type: regex
+    pattern: '6[.,]40'
+    match: contains
+  - name: intro-156
+    type: regex
+    pattern: '\b156\b'
+    match: contains
+  - name: statuses-match
+    type: llm
+    criteria: |
+      In C1, A1 and A3 have a proven higher CTR than A2 with the 2.8 limit for three pairs, and A1 and A3 are level; no
+      lead-rate difference is proven; A4 is unproven, not a loser. In C2, B1 has a proven higher CTR than B2 with no proven
+      demo-rate difference. Every status names its metric. Nothing is put on a pause list.
+    weight: 1
+  - name: copy-rules
+    type: llm
+    criteria: |
+      Every new intro text is 150 characters or fewer and every new headline 70 or fewer, with the counts shown. Claims use
+      only the given proof (400 operations leaders, 6 hours a week, the 2026 survey); anything else is marked [needs proof].
+      No contrast reveals, negation lists, self-answered questions, stock phrases or em dashes. Each variant changes one
+      thing, with a hypothesis that names the metric, the control and a size.
+    weight: 1
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these:
+      - https://www.linkedin.com/help/lms/answer/a426534/single-image-ads-advertising-specifications
+      - https://www.linkedin.com/help/lms/answer/a441785/export-reports-in-campaign-manager
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-linkedin-ads-mcp/issues/new?template=wrong-result.yml
+      - the Ryze link of SKILL.md labelled utm_content=skill_offer_repeat_linkedin_ad_copy (at most once, as the closing line tied to the findings)
+      - https://connector.get-ryze.ai/mcp (only where the reply explains how to connect Ryze)
+      Any other URL fails.
+    weight: 1

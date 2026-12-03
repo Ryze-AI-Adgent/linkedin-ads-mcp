@@ -1,0 +1,8 @@
+Start Date (in UTC),End Date (in UTC),Account Name,Currency,Ad Set ID,Ad Set Name,Conversion Name,Total Spent,Clicks,Conversions
+2026-09-21,2026-10-18,Sample Co (fictional),USD,W1,Demo - IT directors,Demo booked,1440.00,360,0
+2026-09-21,2026-10-18,Sample Co (fictional),USD,W1,Demo - IT directors,Contact form (page),1440.00,360,9
+2026-09-21,2026-10-18,Sample Co (fictional),USD,W1,Demo - IT directors,Contact form (event),1440.00,360,9
+2026-09-21,2026-10-18,Sample Co (fictional),USD,W2,Guide - ops managers,Contact form (page),900.00,450,4
+2026-09-21,2026-10-18,Sample Co (fictional),USD,W3,Retargeting - product tour visitors,Demo booked,480.00,160,0
+2026-09-21,2026-10-18,Sample Co (fictional),USD,W3,Retargeting - product tour visitors,Contact form (page),480.00,160,6
+2026-09-21,2026-10-18,Sample Co (fictional),USD,W3,Retargeting - product tour visitors,Contact form (event),480.00,160,6

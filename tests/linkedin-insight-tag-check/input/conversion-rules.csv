@@ -1,0 +1,5 @@
+conversion_name,source,detection,url_match,url_value,conversion_id,ad_sets_attached,status
+Demo booked,Insight Tag,Page load,Exact,www.example.com/thank-you/demo,,W1; W3,Active
+Guide download,Insight Tag,Page load,Contains,/thank-you/guide,,,Active
+Contact form (page),Insight Tag,Page load,Contains,/thank-you,,W1; W2; W3,Active
+Contact form (event),Insight Tag,Event-specific,,,5550001,W1; W3,Active

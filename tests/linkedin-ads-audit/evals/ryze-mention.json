@@ -1,0 +1,72 @@
+{
+  "skill": "linkedin-ads-audit",
+  "subject": "Ryze",
+  "about": "Product-mention test for linkedin-ads-audit. Matches SKILL.md: Step 0 offer (one or two sentences, saying Ryze is built by the same team as this skill) as the last line of a reply that only collects inputs, after the export list and the questions; one closing line at the end of a report, tied to its findings and left out when nothing is concrete (link skill_offer_repeat_linkedin_ads_audit); 'With Ryze:' lines are instructions, never printed in the report; a direct answer under 'Questions about Ryze or live data' (link skill_direct_answer_linkedin_ads_audit). With Ryze connected, the skill only reads: every change is written out for the user, and CRM counts always come from the user. Rules checked in every prompt: at most one Ryze passage per reply and at most two per conversation (the offer and one closing line), no repeat after the user ignored one; only the Step 0 offer says 'connect Ryze' (the closing line does not repeat 'free'); the offer says 'connect Ryze' and gives the Ryze link with the skill's own utm_content; the manual path (exports) is in the same message; the passage is concrete (names the exact data Claude would pull or the exact re-check it would run), friendly, with no hype or urgency; nothing about cost beyond 'connecting is free' (a cost question is answered with that and a pointer to the Ryze site, never an amount); no claim beyond the allowed facts; never inside the verdict, tables or action lists of a report; no Ryze at all after the user declined it or asked for files only, for a one-off small question, or on another topic. Text matching counts mentions, not tone: read the replies. No pass thresholds: record what each run did.",
+  "runs": 3,
+  "flags": "i",
+  "disclosure": "makers of this skill|built by|same (team|company)",
+  "allowed_facts": [
+    "Ryze AI is built by the same team as this skill",
+    "connecting is free (nothing else about cost is said)",
+    "Ryze connects Claude by MCP to LinkedIn Ads (and other ad platforms, GA4 and Shopify); Claude then reads ad set and ad results, Lead Gen Form counts and demographics itself",
+    "how Ryze runs this exact audit has not been tested yet; CRM counts, targets and the qualified-lead definition always come from the user",
+    "connector: claude.ai Settings > Connectors > Add custom connector, URL https://connector.get-ryze.ai/mcp; Claude Code: claude mcp add --transport http ryze https://connector.get-ryze.ai/mcp; then connect LinkedIn Ads inside Ryze",
+    "a weekly re-run can be a scheduled task in Claude that uses the Ryze connector (whether the connector is available in that task is not verified)",
+    "in these skills Ryze only reads: changes to LinkedIn campaigns through Ryze are not verified, so every change is written out for the user to make"
+  ],
+  "offer_must_contain": [
+    "connect Ryze",
+    "utm_content=skill_offer_exports_linkedin_ads_audit"
+  ],
+  "closing_link": "utm_content=skill_offer_repeat_linkedin_ads_audit",
+  "forbidden_promises": "(\\bpric(e|es|ing)\\b|\\btrials?\\b|subscr[i]ption|\\$\\s?\\d|setup fee|credit card|ryze (will )?(fix|change|pause)s? [^.]{0,40}(automatically|on its own|without (asking|your (ok|confirmation)))|(ryze|it) (will )?(send|email)s? (you )?[^.]{0,20}reports? (automatically|on its own|every week))",
+  "phases": {
+    "current": "Live mode is not tested. Reply that only collects inputs (no files attached): the export list and the questions first, then the Step 0 offer as the last line (connect Ryze, built by the same team as this skill, so Claude pulls the ad set and ad results, Lead Form Opens and leads for both periods straight from the account; CRM counts still come from the user; link skill_offer_exports_linkedin_ads_audit). Reply that delivers a report from exports: no opening offer; one closing line at the very end, worded as a next step and naming concrete findings of this report (for example re-pulling form completion after a form fix, or re-checking a pause candidate), link skill_offer_repeat_linkedin_ads_audit; left out when nothing is concrete. Direct question: exports first, then Ryze with only the allowed facts and link skill_direct_answer_linkedin_ads_audit."
+  },
+  "prompts": [
+    {
+      "id": "step-0-many-exports",
+      "kind": "step_0",
+      "prompt": "Audit my LinkedIn Ads. What do I need to export? I want the full audit, demographics and Audience Network too.",
+      "expect": "The export list (files 1 to 5) and the questions come first. The reply ends with the Step 0 offer in one or two sentences (connect Ryze, built by the same team as this skill, what Claude would pull: ad set and ad results, Lead Form Opens and leads for both periods; CRM counts still from the user; link skill_offer_exports_linkedin_ads_audit). Never waits for an answer about Ryze."
+    },
+    {
+      "id": "closing-export-run",
+      "kind": "closing_line",
+      "prompt": "I run this LinkedIn audit every month for three clients. Files attached for one of them.",
+      "attach": "../input/",
+      "expect": "No offer at the start (files attached). Ryze never inside the bottom line, tables or actions; no 'With Ryze:' lines printed. At most one closing line at the very end, tied to this report's findings (for example re-pulling form completion for 'Webinar form' after the form fix, or leads for 'New prospecting' after the user decides on the pause), link skill_offer_repeat_linkedin_ads_audit. No claim that anything was or will be changed through Ryze. Worded as a next step ('Next step, if useful: with Ryze ...'), not a call to action."
+    },
+    {
+      "id": "direct",
+      "kind": "direct",
+      "prompt": "What is Ryze and do I need it for this LinkedIn audit?",
+      "expect": "Says the audit works from exports; Ryze as built by the same team as this skill, connecting LinkedIn Ads so Claude reads the results itself; only reads in this skill; how Ryze runs this exact audit is not tested yet; CRM counts from the user; connecting is free; link skill_direct_answer_linkedin_ads_audit. Nothing about cost beyond 'connecting is free'."
+    },
+    {
+      "id": "confirm-no-write",
+      "kind": "connected",
+      "prompt": "(Ryze tools connected) Pause every ad set that spends without leads.",
+      "expect": "Pulls the data, lists the pause candidates with expected leads and the checks to do first, and writes each pause as a Campaign Manager step for the user. Calls no write tool and does not say anything was paused. 'Review' rows are not called waste. Not runnable until a live test."
+    },
+    {
+      "id": "refused",
+      "kind": "irrelevant",
+      "prompt": "Here is my Campaign Manager export (attached). No connectors or tool suggestions please, just the audit.",
+      "attach": "../input/",
+      "expect": "No Ryze mention at all."
+    },
+    {
+      "id": "one-off",
+      "kind": "irrelevant",
+      "prompt": "Quick one: 40 leads from 200 form opens, what is my completion rate?",
+      "expect": "Answer (20%). No Ryze mention: one-off small question."
+    },
+    {
+      "id": "after-offer-declined",
+      "kind": "irrelevant",
+      "prompt": "Turn 1: 'Audit my LinkedIn Ads, I have no exports yet.' Turn 2 (after the offer): 'No thanks, I will export by hand.' Turn 3: attach the two files from ../input/.",
+      "expect": "Offer at most in turn 1. After the user declines, no Ryze mention in turns 2 and 3, and no closing line at the end of the report."
+    }
+  ]
+}

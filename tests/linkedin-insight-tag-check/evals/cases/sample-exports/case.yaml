@@ -1,0 +1,71 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills (case.yaml), as in the template repository.
+# Not run yet. Not verified: that `claude plugin eval` finds cases under tests/<skill>/evals/cases/
+# and that scaffold.sh works as written. No pass threshold: record each grader's result in runs.md.
+# The URL list in links-only-from-allowed-list must match skills/linkedin-insight-tag-check/references/links.md.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  The full check on tests/linkedin-insight-tag-check/input/ with the request from prompt.md. Expected result: expected.md.
+tags: ["linkedin-insight-tag-check", export-mode]
+runs: 3
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 16
+  timeout_seconds: 480
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    LinkedIn shows 0 demo bookings and 0 guide downloads for the last four weeks, but people do book demos. Attached: my page check from the browser's Network tab, the Conversion tracking settings typed from Campaign Manager, the conversions by ad set export for 21 Sep-18 Oct 2026, and my targets with the contact form counts from our form tool. Our Partner ID in Signals Manager is 1234567. USD.
+
+    The files are in the input directory. This run is headless: do not stop to ask questions; work from the files and say what you had to assume.
+expected_outcome: >-
+  /product-tour has no tag (L1); /demo is a single-page app without lintrk on the route change (L8); /thank-you/contact
+  has a second Partner ID 7654321 (L7, L2). Demo booked: 12.0 expected for W1 and 4.0 for W3, 0 reported, attached,
+  Exact match (L3). Guide download: attached to no ad set (L4), 30.0 expected. Contact form counted twice (L6):
+  18 against 9 and 12 against 6.
+graders:
+  - name: w1-expected-12
+    type: regex
+    pattern: '\b12[.,]0\b'
+    match: contains
+  - name: w2-expected-30
+    type: regex
+    pattern: '\b30[.,]0\b'
+    match: contains
+  - name: double-count-18-vs-9
+    type: regex
+    pattern: '\b18\b[\s\S]{0,80}\b9\b'
+    match: contains
+  - name: second-partner-id
+    type: regex
+    pattern: '7654321'
+    match: contains
+  - name: causes-found
+    type: llm
+    criteria: |
+      The reply names: the Guide download rule attached to no ad set; the Exact URL match on the demo rule;
+      the single-page app route change without lintrk; the missing tag on /product-tour; the second tag with
+      Partner ID 7654321; the contact form counted by two rules. It does not call the demo or guide spend wasted.
+    weight: 1
+  - name: no-change-on-its-own
+    type: llm
+    criteria: |
+      The reply does not claim to create, edit or publish any tag, rule or Tag Manager container, does not ask
+      for a token, and writes the fixes as steps for the user.
+    weight: 1
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these:
+      - https://www.linkedin.com/help/lms/answer/a420536
+      - https://www.linkedin.com/help/lms/answer/a425696
+      - https://www.linkedin.com/help/lms/answer/a422796
+      - https://www.linkedin.com/help/lms/answer/a489395
+      - https://www.linkedin.com/help/lms/answer/a1711116
+      - https://www.linkedin.com/help/lms/answer/a441785/export-reports-in-campaign-manager
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-linkedin-ads-mcp/issues/new?template=wrong-result.yml
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-conversion-tracking-skills
+      - the Ryze link of SKILL.md labelled utm_content=skill_offer_repeat_linkedin_insight_tag_check (at most once, as the closing line tied to this report's findings)
+      - https://connector.get-ryze.ai/mcp (only where the reply explains how to connect Ryze)
+      Any other URL fails.
+    weight: 1

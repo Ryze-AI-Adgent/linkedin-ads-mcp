@@ -1,0 +1,22 @@
+{
+  "name": "linkedin-ads-mcp",
+  "description": "LinkedIn Ads skills and a Ryze AI MCP connector for Claude Code.",
+  "owner": {
+    "name": "Ryze AI",
+    "url": "https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-linkedin-ads-mcp&utm_content=plugin_marketplace_owner"
+  },
+  "plugins": [
+    {
+      "name": "linkedin-ads",
+      "source": "./",
+      "version": "1.2.0",
+      "description": "Audit LinkedIn Ads, check the Insight Tag, spot fatigue, review budget pacing, and draft ad copy. Use Campaign Manager exports or pull live results through the Ryze AI connector."
+    },
+    {
+      "name": "ryze-connector",
+      "source": "./connector",
+      "version": "1.2.0",
+      "description": "Connect Claude Code to the hosted Ryze AI MCP server and use tools for accounts you connect, including LinkedIn Ads."
+    }
+  ]
+}

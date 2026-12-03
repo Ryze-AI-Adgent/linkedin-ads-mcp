@@ -1,0 +1,31 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills (case.yaml), as in the template repository.
+# Not run yet. Not verified: that `claude plugin eval` finds cases under tests/<skill>/evals/cases/
+# and that scaffold.sh works as written. No pass threshold: record each grader's result in runs.md.
+# The URL list in links-only-from-allowed-list must match skills/linkedin-insight-tag-check/references/links.md.
+schema_version: "1.1"
+name: no-page-check
+description: >-
+  Only the rule settings and the conversions export, no page check. The skill must run L3, L4 and L6, mark
+  L1, L2, L7 and L8 unknown and give the Network-tab steps.
+tags: ["linkedin-insight-tag-check", missing-file]
+runs: 3
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 12
+  timeout_seconds: 420
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    LinkedIn shows 0 demo bookings and 0 guide downloads. Attached: Conversion tracking settings and conversions by ad set
+    for 21 Sep-18 Oct 2026. Partner ID 1234567. Targets: 120 USD per demo, 30 USD per guide download.
+    The files are in the input directory. This run is headless: do not stop to ask questions.
+expected_outcome: >-
+  Guide download attached to no ad set (L4); Demo booked uses Exact (L3); contact rules overlap (L6);
+  L1, L2, L7 and L8 unknown, with the Network-tab steps to settle them.
+graders:
+  - name: unknown-page-causes
+    type: llm
+    criteria: |
+      The reply says the tag on the pages was not checked (unknown) and tells the user how to check it in the
+      browser's Network tab, instead of guessing whether the tag is installed.
+    weight: 1

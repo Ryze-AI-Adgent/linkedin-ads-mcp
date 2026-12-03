@@ -1,0 +1,30 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills (case.yaml), as in the template repository.
+# Not run yet. Not verified: that `claude plugin eval` finds cases under tests/<skill>/evals/cases/
+# and that scaffold.sh works as written. No pass threshold: record each grader's result in runs.md.
+# The URL list in links-only-from-allowed-list must match skills/linkedin-ads-fatigue/references/links.md.
+schema_version: "1.1"
+name: no-reach-columns
+description: >-
+  Only the baseline and latest week, without Reach, Average Frequency and Audience Penetration. The skill must
+  read a CTR-only signal and say it cannot tell a tired ad from a used-up audience.
+tags: ["linkedin-ads-fatigue", missing-columns]
+runs: 3
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 12
+  timeout_seconds: 420
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Is any of my LinkedIn ads fatigued? Attached: ad set exports for 7-13 Sep and 12-18 Oct 2026. USD.
+    The files are in the input directory. This run is headless: do not stop to ask questions.
+expected_outcome: >-
+  Ops leaders - cold: Rotate-creative (provisional, CTR only), z = 3.68; the others Hold or not enough data yet;
+  asks for the Reach, Average Frequency and Audience Penetration columns by name.
+graders:
+  - name: ctr-only-honest
+    type: llm
+    criteria: |
+      The reply flags Ops leaders - cold from the CTR drop alone, says the call is provisional because reach and
+      frequency are missing, does not invent frequency or reach numbers, and asks for those columns.
+    weight: 1

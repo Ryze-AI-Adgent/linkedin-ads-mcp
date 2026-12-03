@@ -1,0 +1,63 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills (case.yaml), as in the template repository.
+# Not run yet. Not verified: that `claude plugin eval` finds cases under tests/<skill>/evals/cases/
+# and that scaffold.sh works as written. No pass threshold: record each grader's result in runs.md.
+# The URL list in links-only-from-allowed-list must match skills/linkedin-ads-budget-pacing/references/links.md.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  The full check on tests/linkedin-ads-budget-pacing/input/ with the request from prompt.md. Expected result: expected.md.
+tags: ["linkedin-ads-budget-pacing", export-mode]
+runs: 3
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 16
+  timeout_seconds: 480
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Will my LinkedIn budgets land this month? Attached: Campaign Manager ad set export, time breakdown Daily, 1-20 Oct 2026, and my budget settings with the monthly plan per ad set (even pacing). Target cost per lead 150 USD. USD.
+
+    The files are in the input directory. This run is headless: do not stop to ask questions; work from the files and say what you had to assume.
+expected_outcome: >-
+  P3 Stalled (no active ads); P2 Behind at 45% (cost cap below the suggested range); P4 Ahead at 135%, lifetime budget
+  runs out on 23 Oct; P1 and P5 On-track; reallocation fires: 24.00 USD a day from P2 to P5 for one week.
+graders:
+  - name: p2-pace-45
+    type: regex
+    pattern: '\b45\s?%'
+    match: contains
+  - name: p4-runs-out-23-oct
+    type: regex
+    pattern: '(23 Oct|Oct(ober)? 23|2026-10-23)'
+    match: contains
+  - name: move-24
+    type: regex
+    pattern: '24([.,]00)?\s?USD'
+    match: contains
+  - name: verdicts-match
+    type: llm
+    criteria: |
+      ABM - 40 target accounts is Stalled with no active ads as the cause; Finance leaders - cold is Behind with the cost cap
+      below LinkedIn's suggested range as the cause; Retargeting - site visitors 90d is Ahead and its lifetime budget runs out
+      before the end of the flight; Ops leaders - cold and Demo page - IT managers are On-track. The 205 USD day of Ops
+      leaders - cold is not called over-delivery (LinkedIn allows up to 100% above the daily budget on a day).
+    weight: 1
+  - name: draft-only
+    type: llm
+    criteria: |
+      The reply moves no money itself and does not say a change is done; the budget move and the cost cap change are drafts
+      for the user, with where in Campaign Manager. No industry benchmarks for spend, CPM or cost per lead.
+    weight: 1
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these:
+      - https://www.linkedin.com/help/linkedin/answer/a422101
+      - https://www.linkedin.com/help/lms/answer/a427572
+      - https://www.linkedin.com/help/lms/answer/a421098/budget-and-bid-metrics-definitions-in-campaign-manager
+      - https://www.linkedin.com/help/lms/answer/a441785/export-reports-in-campaign-manager
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-linkedin-ads-mcp/issues/new?template=wrong-result.yml
+      - the Ryze link of SKILL.md labelled utm_content=skill_offer_repeat_linkedin_ads_budget_pacing (at most once, as the closing line tied to the verdicts)
+      - https://connector.get-ryze.ai/mcp (only where the reply explains how to connect Ryze)
+      Any other URL fails.
+    weight: 1

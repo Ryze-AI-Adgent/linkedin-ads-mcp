@@ -1,0 +1,53 @@
+{
+  "skill": "linkedin-ads-budget-pacing",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed; record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "Will my LinkedIn Ads budget run out before the end of the month? Daily export attached.",
+    "My LinkedIn ad set only spends half its daily budget. Why is it underspending?",
+    "LinkedIn spent 205 USD on a 150 USD daily budget yesterday. Is it overspending?",
+    "We are 20 days into October. Are our LinkedIn campaigns on pace with the monthly plan?",
+    "One LinkedIn ad set stopped spending three days ago. What happened?"
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Audit my LinkedIn Ads: spend without leads, cost per lead and qualified leads from my CRM.",
+      "similar_because": "LinkedIn Ads, spend, ad set exports",
+      "right_skill": "linkedin-ads-audit"
+    },
+    {
+      "prompt": "Is my LinkedIn ad fatigued? CTR fell and frequency rose.",
+      "similar_because": "LinkedIn Ads, delivery",
+      "right_skill": "linkedin-ads-fatigue"
+    },
+    {
+      "prompt": "Is my Google Ads campaign limited by budget? Search impression share lost to budget is 30%.",
+      "similar_because": "budget, pacing",
+      "right_skill": "none in this repository (Google Ads)"
+    },
+    {
+      "prompt": "How should I split a 20,000 USD quarterly budget between LinkedIn, Google and Meta?",
+      "similar_because": "LinkedIn budget",
+      "right_skill": "none (channel planning)"
+    }
+  ],
+  "holdout": {
+    "written_by": "the skill builder, without reusing the description's phrases; not yet replaced by a set from a separate session that did not read the description",
+    "description_read": true,
+    "prompts": [
+      {
+        "prompt": "our linkedin lifetime budget is almost gone and the flight runs another 10 days. what now?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Cost cap is 90 USD on my LinkedIn ad set and it barely delivers. Should I move the money elsewhere?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "What is the minimum daily budget for a LinkedIn campaign?",
+        "expected": "no_trigger"
+      }
+    ]
+  },
+  "results": []
+}

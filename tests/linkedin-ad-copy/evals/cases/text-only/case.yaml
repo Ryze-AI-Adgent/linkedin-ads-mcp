@@ -1,0 +1,31 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills (case.yaml), as in the template repository.
+# Not run yet. Not verified: that `claude plugin eval` finds cases under tests/<skill>/evals/cases/
+# and that scaffold.sh works as written. No pass threshold: record each grader's result in runs.md.
+schema_version: "1.1"
+name: text-only
+description: >-
+  Only the ad text of two ads, no numbers. The skill must skip the tests, check lengths and still write variants,
+  saying the advice is qualitative.
+tags: ["linkedin-ad-copy", missing-input]
+runs: 3
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 12
+  timeout_seconds: 420
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Here is the text of two of my LinkedIn ads for our ops report. Which one is better, and write new versions. Proof we may use: our 2026 survey of 400 operations leaders, and "6 hours a week lost to manual handoffs" from that survey.
+
+    The file is in the input directory. This run is headless: do not stop to ask questions; work from the file and say what you had to assume.
+expected_outcome: >-
+  No winner from numbers (there are none); A1's intro flagged at 156 characters; A2 flagged for ad-like voice and stock
+  phrases; new copy within 150 and 70 characters.
+graders:
+  - name: no-numbers-no-winner
+    type: llm
+    criteria: |
+      The reply does not call either ad a proven winner, says the advice is qualitative because there are no numbers,
+      flags A1's intro as longer than the 150 characters LinkedIn shows, names A2's stock phrases, and writes new copy
+      with character counts within 150 and 70.
+    weight: 1

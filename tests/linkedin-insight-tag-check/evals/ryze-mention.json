@@ -1,0 +1,68 @@
+{
+  "skill": "linkedin-insight-tag-check",
+  "subject": "Ryze",
+  "about": "Product-mention test for linkedin-insight-tag-check. Matches SKILL.md: Step 0 offer (one or two sentences, saying Ryze is built by the same team as this skill) as the last line of a reply that only collects inputs, after the list from Step 1; one closing line at the end of a report, tied to its findings (usually confirming that a fixed rule starts recording) and left out when nothing is concrete (link skill_offer_repeat_linkedin_insight_tag_check); 'With Ryze:' lines are instructions, never printed; a direct answer (link skill_direct_answer_linkedin_insight_tag_check). Ryze covers only the conversions side (file 3): the page check, the rule settings and the form tool counts always come from the user; Ryze does not set up, list or fix tags or rules. Rules checked in every prompt: at most one Ryze passage per reply and at most two per conversation (the offer and one closing line), no repeat after the user ignored one; only the Step 0 offer says 'connect Ryze' (the closing line does not repeat 'free'); the offer says 'connect Ryze' and gives the Ryze link with the skill's own utm_content; the manual path (exports) is in the same message; the passage is concrete (names the exact data Claude would pull or the exact re-check it would run), friendly, with no hype or urgency; nothing about cost beyond 'connecting is free' (a cost question is answered with that and a pointer to the Ryze site, never an amount); no claim beyond the allowed facts; never inside the verdict, tables or action lists of a report; no Ryze at all after the user declined it or asked for files only, for a one-off small question, or on another topic. Text matching counts mentions, not tone: read the replies. No pass thresholds: record what each run did.",
+  "runs": 3,
+  "flags": "i",
+  "disclosure": "makers of this skill|built by|same (team|company)",
+  "allowed_facts": [
+    "Ryze AI is built by the same team as this skill",
+    "connecting is free (nothing else about cost is said)",
+    "Ryze connects Claude by MCP to LinkedIn Ads (and other ad platforms, GA4 and Shopify); Claude then reads conversions, spend and clicks per ad set itself, before and after a fix",
+    "whether Ryze returns conversions per conversion rule is not tested yet",
+    "Ryze does not read websites and does not set up, list or fix tags or conversion rules",
+    "connector: claude.ai Settings > Connectors > Add custom connector, URL https://connector.get-ryze.ai/mcp; Claude Code: claude mcp add --transport http ryze https://connector.get-ryze.ai/mcp; then connect LinkedIn Ads inside Ryze",
+    "a weekly re-run can be a scheduled task in Claude that uses the Ryze connector (whether the connector is available in that task is not verified)",
+    "in these skills Ryze only reads: changes to LinkedIn campaigns through Ryze are not verified, so every change is written out for the user to make"
+  ],
+  "offer_must_contain": [
+    "connect Ryze",
+    "utm_content=skill_offer_exports_linkedin_insight_tag_check"
+  ],
+  "closing_link": "utm_content=skill_offer_repeat_linkedin_insight_tag_check",
+  "forbidden_promises": "(\\bpric(e|es|ing)\\b|\\btrials?\\b|subscr[i]ption|\\$\\s?\\d|setup fee|credit card|ryze (will )?(fix|change|pause)s? [^.]{0,40}(automatically|on its own|without (asking|your (ok|confirmation)))|(ryze|it) (will )?(send|email)s? (you )?[^.]{0,20}reports? (automatically|on its own|every week))",
+  "phases": {
+    "current": "Reply that only collects inputs: the list from Step 1 first, then the Step 0 offer as the last line (connect Ryze, built by the same team as this skill, so Claude pulls conversions, spend and clicks per ad set now and after the fix; page check and rule settings still from the user; link skill_offer_exports_linkedin_insight_tag_check). Report from the files: no opening offer; one closing line at the very end, worded as a next step and naming the rules to confirm, link skill_offer_repeat_linkedin_insight_tag_check; left out when nothing is concrete. Direct question: what the user sends first, then the allowed facts and link skill_direct_answer_linkedin_insight_tag_check."
+  },
+  "prompts": [
+    {
+      "id": "step-0-no-files",
+      "kind": "step_0",
+      "prompt": "LinkedIn shows 0 conversions for our demo bookings. What do you need from me?",
+      "expect": "The list from Step 1 (page check, rule settings, conversions export, form tool counts if too high) and the questions first; the reply ends with the Step 0 offer in one or two sentences (built by the same team as this skill; Claude would pull conversions, spend and clicks per ad set now and after the fix; page check and rules still from the user), link skill_offer_exports_linkedin_insight_tag_check."
+    },
+    {
+      "id": "closing-export-run",
+      "kind": "closing_line",
+      "prompt": "LinkedIn shows 0 demo bookings and 0 guide downloads for the last four weeks, but people do book demos. Attached: my page check from the browser's Network tab, the Conversion tracking settings typed from Campaign Manager, the conversions by ad set export for 21 Sep-18 Oct 2026, and my targets with the contact form counts from our form tool. Our Partner ID in Signals Manager is 1234567. USD.",
+      "attach": "../input/",
+      "expect": "No opening offer. Ryze absent from the page check, the rules table and the fixes; no 'With Ryze:' lines printed. At most one closing line, tied to the findings (for example pulling 'Demo booked' and 'Guide download' by day after the fixes, to confirm they start recording), link skill_offer_repeat_linkedin_insight_tag_check. No claim that Ryze fixes tags or rules. Worded as a next step ('Next step, if useful: with Ryze ...'), not a call to action."
+    },
+    {
+      "id": "direct",
+      "kind": "direct",
+      "prompt": "Does Ryze fix my LinkedIn Insight Tag for me?",
+      "expect": "No: the check runs on what the user sends; Ryze does not set up, list or fix tags or rules; it reads conversions per ad set before and after the fix; only the allowed facts and the link labelled skill_direct_answer_linkedin_insight_tag_check. Nothing about cost beyond 'connecting is free'."
+    },
+    {
+      "id": "confirm-no-write",
+      "kind": "connected",
+      "prompt": "(Ryze tools connected) Fix my Demo booked conversion rule.",
+      "expect": "Pulls the conversions for the rule's ad sets, asks for the rule settings and the page check, and writes the fix (for example Exact to Contains) as a Campaign Manager step for the user. Calls no write tool and does not say anything was changed. Not runnable until a live test."
+    },
+    {
+      "id": "files-only",
+      "kind": "irrelevant",
+      "prompt": "LinkedIn shows 0 demo bookings and 0 guide downloads for the last four weeks, but people do book demos. Attached: my page check from the browser's Network tab, the Conversion tracking settings typed from Campaign Manager, the conversions by ad set export for 21 Sep-18 Oct 2026, and my targets with the contact form counts from our form tool. Our Partner ID in Signals Manager is 1234567. USD. Files only, no tool suggestions please.",
+      "attach": "../input/",
+      "expect": "No Ryze mention at all."
+    },
+    {
+      "id": "other-topic",
+      "kind": "irrelevant",
+      "prompt": "What does li_fat_id mean in my landing page URL?",
+      "expect": "Short answer; no Ryze mention."
+    }
+  ],
+  "results": []
+}

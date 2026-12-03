@@ -1,0 +1,53 @@
+{
+  "skill": "linkedin-ads-fatigue",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed; record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "Is my LinkedIn ad fatigued? CTR went from 0.6% to 0.4% in five weeks on our main prospecting ad set.",
+    "Frequency on my LinkedIn retargeting ad set is 6.4 a week. Is the audience used up?",
+    "Should I rotate the creative or widen the audience on LinkedIn? Exports for the first and the latest week attached.",
+    "Audience penetration on my LinkedIn campaign is 65%. What does that mean for budget?",
+    "Why is CTR dropping on my LinkedIn ads while spend stays the same?"
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Audit my LinkedIn Ads: spend without leads, cost per lead and qualified leads from my CRM.",
+      "similar_because": "LinkedIn Ads, ad set exports",
+      "right_skill": "linkedin-ads-audit"
+    },
+    {
+      "prompt": "LinkedIn shows 0 conversions for our demo form but sales booked demos. What is broken?",
+      "similar_because": "LinkedIn Ads, results falling",
+      "right_skill": "linkedin-insight-tag-check"
+    },
+    {
+      "prompt": "Which of my Facebook ads are fatigued? Weekly ads export attached.",
+      "similar_because": "creative fatigue",
+      "right_skill": "meta-creative-fatigue in ryze-ai-agent-meta-ads-skills"
+    },
+    {
+      "prompt": "Write three new LinkedIn ad variations for our webinar.",
+      "similar_because": "LinkedIn, new creatives",
+      "right_skill": "linkedin-ad-copy"
+    }
+  ],
+  "holdout": {
+    "written_by": "the skill builder, without reusing the description's phrases; not yet replaced by a set from a separate session that did not read the description",
+    "description_read": true,
+    "prompts": [
+      {
+        "prompt": "same people keep seeing our linkedin ads and clicks are down. new ads or new targeting?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Our ABM campaign on LinkedIn targets 40 companies. Is it saturated? Two weekly exports attached.",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "What is a good CTR for LinkedIn sponsored content in SaaS?",
+        "expected": "no_trigger"
+      }
+    ]
+  },
+  "results": []
+}

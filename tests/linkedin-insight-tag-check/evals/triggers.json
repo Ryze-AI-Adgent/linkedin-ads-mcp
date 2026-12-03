@@ -1,0 +1,53 @@
+{
+  "skill": "linkedin-insight-tag-check",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed; record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "LinkedIn Campaign Manager shows 0 conversions for our demo form this month, but sales booked 14 demos from LinkedIn. What is broken?",
+    "Is my LinkedIn Insight Tag working? Here is what the Network tab shows on our thank-you page.",
+    "LinkedIn reports twice as many contact form conversions as our form tool. Are we counting twice?",
+    "Our site is a React single-page app. LinkedIn never records the signup conversion. Why?",
+    "My LinkedIn conversion rule uses Exact URL match on /thank-you and shows nothing. Is that the problem?"
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Audit my LinkedIn Lead Gen Form campaigns: cost per lead and qualified leads from the CRM.",
+      "similar_because": "LinkedIn, leads, conversions",
+      "right_skill": "linkedin-ads-audit"
+    },
+    {
+      "prompt": "Meta shows 140 purchases but Shopify has 96 orders. Is the pixel counting twice?",
+      "similar_because": "conversion tracking, double counting",
+      "right_skill": "conversion-tracking-check in ryze-ai-agent-conversion-tracking-skills"
+    },
+    {
+      "prompt": "CTR on my LinkedIn ads keeps falling while frequency goes up. Rotate the creative?",
+      "similar_because": "LinkedIn Ads, results falling",
+      "right_skill": "linkedin-ads-fatigue"
+    },
+    {
+      "prompt": "Write the LinkedIn Insight Tag into our Next.js layout file and publish the GTM container.",
+      "similar_because": "Insight Tag",
+      "right_skill": "none (code change and publishing; this skill only diagnoses)"
+    }
+  ],
+  "holdout": {
+    "written_by": "the skill builder, without reusing the description's phrases; not yet replaced by a set from a separate session that did not read the description",
+    "description_read": true,
+    "prompts": [
+      {
+        "prompt": "we moved the booking page to a new widget in september and since then linkedin says nobody converts. same traffic as before",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Two partner IDs show up in the console on our contact page. Does that matter for LinkedIn ads?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "How much does a LinkedIn lead cost in fintech on average?",
+        "expected": "no_trigger"
+      }
+    ]
+  },
+  "results": []
+}

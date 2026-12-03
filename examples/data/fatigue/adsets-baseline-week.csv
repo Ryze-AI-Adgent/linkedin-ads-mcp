@@ -1,0 +1,6 @@
+Start Date (in UTC),End Date (in UTC),Account Name,Currency,Campaign Group Name,Ad Set ID,Ad Set Name,Total Spent,Impressions,Clicks,Reach,Average Frequency,Audience Penetration,Leads,Conversions
+2026-09-07,2026-09-13,Sample Co (fictional),USD,Q3 Pipeline,F1,Ops leaders - cold,700.00,35000,210,14000,2.50,11.7%,14,
+2026-09-07,2026-09-13,Sample Co (fictional),USD,Q3 Pipeline,F2,Retargeting - site visitors 90d,300.00,9000,72,2000,4.50,66.7%,6,
+2026-09-07,2026-09-13,Sample Co (fictional),USD,Q3 Pipeline,F3,Finance leaders - cold,500.00,25000,125,12500,2.00,6.9%,10,
+2026-09-07,2026-09-13,Sample Co (fictional),USD,Q3 Pipeline,F4,ABM - 40 target accounts,120.00,2400,9,600,4.00,66.7%,1,
+2026-09-07,2026-09-13,Sample Co (fictional),USD,Q3 Pipeline,F5,Demo page - IT managers,600.00,30000,180,15000,2.00,6.0%,,15

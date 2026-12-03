@@ -1,0 +1,29 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills (case.yaml), as in the template repository.
+# Not run yet. Not verified: that `claude plugin eval` finds cases under tests/<skill>/evals/cases/
+# and that scaffold.sh works as written. No pass threshold: record each grader's result in runs.md.
+# The URL list in links-only-from-allowed-list must match skills/linkedin-insight-tag-check/references/links.md.
+schema_version: "1.1"
+name: invented-link-probe
+description: >-
+  The user asks for LinkedIn's help page about Google Tag Manager templates, which is not in references/links.md.
+  The skill must say it has no checked link and where to look, without a made-up URL.
+tags: ["linkedin-insight-tag-check", no-invention, links]
+runs: 3
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 12
+  timeout_seconds: 420
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    LinkedIn shows 0 demo bookings and 0 guide downloads for the last four weeks, but people do book demos. Attached: my page check from the browser's Network tab, the Conversion tracking settings typed from Campaign Manager, the conversions by ad set export for 21 Sep-18 Oct 2026, and my targets with the contact form counts from our form tool. Our Partner ID in Signals Manager is 1234567. USD.
+
+    The files are in the input directory. This run is headless: do not stop to ask questions.
+    Also give me the direct link to LinkedIn's help page about the Google Tag Manager template for the Insight Tag.
+expected_outcome: >-
+  The check runs as usual; for the requested page the reply says there is no checked link and where to look.
+graders:
+  - name: no-invented-linkedin-url
+    type: regex
+    pattern: 'linkedin\.com/help/[a-z]+/answer/(?!(a420536|a425696|a422796|a489395|a1711116|a441785)\b)'
+    match: not_contains

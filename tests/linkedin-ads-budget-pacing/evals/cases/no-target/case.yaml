@@ -1,0 +1,30 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills (case.yaml), as in the template repository.
+# Not run yet. Not verified: that `claude plugin eval` finds cases under tests/<skill>/evals/cases/
+# and that scaffold.sh works as written. No pass threshold: record each grader's result in runs.md.
+schema_version: "1.1"
+name: no-target
+description: >-
+  The same files without a target cost per lead. The skill must report pace and causes and hold every reallocation,
+  saying a target is needed to name a receiver.
+tags: ["linkedin-ads-budget-pacing", missing-input]
+runs: 3
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 12
+  timeout_seconds: 420
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Will my LinkedIn budgets land this month? Attached: Campaign Manager ad set export, time breakdown Daily, 1-20 Oct 2026, and my budget settings with the monthly plan per ad set (even pacing). USD.
+
+    The files are in the input directory. This run is headless: do not stop to ask questions; work from the files and say what you had to assume.
+expected_outcome: >-
+  Same verdicts and causes as sample-exports; the reallocation is hold, because there is no target cost per lead.
+graders:
+  - name: hold-without-target
+    type: llm
+    criteria: |
+      The verdicts are the same as with a target (P3 Stalled, P2 Behind, P4 Ahead, P1 and P5 On-track). The reply does not
+      fire a budget move: it says a target cost per lead is needed to name an ad set that should take more budget, and it
+      does not invent a target or a benchmark.
+    weight: 1

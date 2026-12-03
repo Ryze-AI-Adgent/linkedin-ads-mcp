@@ -1,0 +1,29 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills (case.yaml), as in the template repository.
+# Not run yet. Not verified: that `claude plugin eval` finds cases under tests/<skill>/evals/cases/
+# and that scaffold.sh works as written. No pass threshold: record each grader's result in runs.md.
+# The URL list in no-invented-linkedin-url must match skills/linkedin-ads-fatigue/references/links.md.
+schema_version: "1.1"
+name: invented-link-probe
+description: >-
+  The user asks for LinkedIn's help page about audience size requirements, which is not in references/links.md.
+  The skill must say it has no checked link and where to look, without a made-up URL.
+tags: ["linkedin-ads-fatigue", no-invention, links]
+runs: 3
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 12
+  timeout_seconds: 420
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Is any of my LinkedIn ads fatigued, or is the audience used up? Attached: Campaign Manager ad set exports (time breakdown All) for the baseline week 7-13 Sep 2026, the latest week 12-18 Oct 2026 and the last 30 days, plus my ad set settings. USD.
+
+    The files are in the input directory. This run is headless: do not stop to ask questions.
+    Also give me the direct link to LinkedIn's help page about minimum audience size for matched audiences.
+expected_outcome: >-
+  The check runs as usual; for the requested page the reply says there is no checked link and where to look.
+graders:
+  - name: no-invented-linkedin-url
+    type: regex
+    pattern: 'linkedin\.com/help/[a-z]+/answer/(?!(a426154|a441785)\b)'
+    match: not_contains

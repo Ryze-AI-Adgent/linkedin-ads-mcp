@@ -1,0 +1,2 @@
+Source: npm package simple-icons@16.38.1 (CC0-1.0), icons/<slug>.svg; colour = brand hex from data/simple-icons.json. Brand marks remain trademarks of their owners.
+linkedin.svg: npm package simple-icons@13.21.0 (CC0-1.0), icons/linkedin.svg, colour #0A66C2 from _data/simple-icons.json. LinkedIn is no longer in simple-icons 14+ (absent from 16.38.1), so the last 13.x release was used. Brand mark remains a trademark of LinkedIn.
